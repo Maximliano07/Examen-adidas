@@ -1,0 +1,264 @@
+/* --- Variables y Reset Avanzado --- */
+:root {
+    --adidas-black: #000000;
+    --adidas-white: #ffffff;
+    --adidas-grey: #ebeff1;
+    --adidas-blue: #0071ae;
+    --text-color: #333333;
+    --transition: all 0.4s ease-in-out; /* Transición suave de 0.4s */
+    --box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --box-shadow-hover: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Efecto de desplazamiento suave */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+}
+
+/* --- Menú de Navegación Rediseñado --- */
+header {
+    background: var(--adidas-white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+.logo { 
+    font-size: 1.8rem; font-weight: 900; 
+}
+.nav-links { 
+    display: flex; list-style: none; gap: 10px; 
+}
+
+/* Estilo de botón para el menú */
+.nav-item {
+    color: var(--adidas-black);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 10px 18px;
+    border: 2px solid var(--adidas-black); /* Recuadro */
+    transition: var(--transition);
+}
+
+.nav-item:hover {
+    background-color: var(--adidas-black); /* Fondo negro al pasar el mouse */
+    color: var(--adidas-white); /* Letras blancas */
+}
+
+/* --- Inicio / Hero Section Rediseñado --- */
+.hero {
+    height: 70vh;
+    /* Usando una imagen de fondo real de Adidas */
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                url('https://images.unsplash.com/photo-1511746015097-1762ec16282a?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 50px;
+    border: 3px solid var(--adidas-black);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem); /* Tipografía responsiva */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin-bottom: 10px;
+    font-style: italic;
+    color: var(--adidas-black);
+}
+
+.hero p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 35px;
+    background: var(--adidas-black);
+    color: var(--adidas-white);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: var(--transition);
+    border: 2px solid var(--adidas-black);
+}
+
+.btn-primary:hover {
+    background: var(--adidas-white);
+    color: var(--adidas-black);
+}
+
+/* --- Sección Ofertas Rediseñada --- */
+.container {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    letter-spacing: -1px;
+}
+
+.offers-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Esencial para móviles */
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #eeeeee;
+    padding: 20px;
+    width: 320px;
+    text-align: center;
+    transition: var(--transition);
+    box-shadow: var(--box-shadow);
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Efecto de elevación suave */
+    box-shadow: var(--box-shadow-hover);
+}
+
+.card-img img {
+    width: 100%;
+    height: 250px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Mantiene la proporción de la zapatilla */
+    margin-bottom: 20px;
+}
+
+.card-body h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--adidas-blue);
+}
+
+/* --- Galería Manteniendo Funcionalidad --- */
+.gallery-section {
+    padding: 100px 5%;
+    background-color: var(--adidas-grey);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Grid responsivo automático */
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* Recorta la imagen para llenar el recuadro */
+    border-radius: 4px;
+    transition: 1s ease-in-out; /* Transición suave de 1s de tus códigos de clase */
+    filter: grayscale(100%); /* Efecto visual moderno en blanco y negro */
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    filter: grayscale(0%); /* Vuelve a color suavemente */
+    transform: scale(1.03); /* Ligero aumento de tamaño */
+}
+
+/* --- Footer Manteniendo Requerimientos --- */
+footer {
+    background: var(--adidas-black);
+    color: var(--adidas-white);
+    padding: 60px 5% 30px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-info h3, .footer-links h3 {
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--adidas-white);
+}
+
+.footer-info p {
+    color: #bbb;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.github-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--adidas-blue);
+    color: var(--adidas-white);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.github-link:hover {
+    background: var(--adidas-white);
+    color: var(--adidas-black);
+}
+
+/* --- Media Query para Móviles --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    .nav-links {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-links li a {
+        margin: 5px 10px;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
